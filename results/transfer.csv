@@ -1,0 +1,3 @@
+url,sha256,output_voxels,score_std
+https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0125/volumes/20250821151825-9.362um-1.2m-113keV-masked.zarr/0/123/36/36,6333ccfd13c5ca994577df5314938f9bbd649f6d1f8a5e5d32869036a2a2daf3,2097152,0.191207
+https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0211/volumes/20250821151803-9.362um-1.2m-113keV-masked.zarr/0/115/34/34,3fb377eeb967444b0d58c14d1b3cfc5ad2ddba7a6fcad054000f3b09f35e1359,2097152,0.179135

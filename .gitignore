@@ -1,0 +1,12 @@
+__pycache__/
+*.u8
+*.zarr/
+data/
+scribble.json
+*.npy
+*.log
+*.zip
+*.jpg
+.DS_Store
+results/predictions.csv
+*.pyc
