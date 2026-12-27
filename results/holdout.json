@@ -1,0 +1,35 @@
+{
+  "source": "PHercParis4 same acquisition, no refit",
+  "min_grid_separation": 3,
+  "weight_sha256": "a835ba731b16061a4c9db0fb428c7a8e6419aaf6c8df2c077ab2a707f68cde1e",
+  "blocks": 160,
+  "connected_groups": 129,
+  "voxels": 524,
+  "positive": 231,
+  "intensity_z": {
+    "pooled_auc": 0.506848100704756,
+    "pooled_ap": 0.4613770481229834,
+    "average_block_auc": 0.6730951589412362
+  },
+  "frozen_model": {
+    "pooled_auc": 0.761210348241065,
+    "pooled_ap": 0.7413982624497066,
+    "average_block_auc": 0.8096520390070922
+  },
+  "paired_block_auc": {
+    "higher": 45,
+    "lower": 14,
+    "tie": 101,
+    "delta": 0.13655688006585615,
+    "group_bootstrap_95pct": [
+      0.06012578071896682,
+      0.2146726826453968
+    ]
+  },
+  "two_label_blocks": 106,
+  "largest_block_n": 95,
+  "without_largest_auc": {
+    "intensity_z": 0.6378523050032774,
+    "frozen_model": 0.7873279440681669
+  }
+}

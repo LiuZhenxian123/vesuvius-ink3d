@@ -52,8 +52,28 @@ These are small, selected, spatially correlated examples from one scroll. Annota
 
 [Two smoke tests](results/transfer.csv) apply the same weights to one 128³ cube each in the upper Z third of PHerc0125 (20250821151825) and PHerc0211 (20250821151803). The checks cover array formats, finiteness, score bounds and variation only. They use no reference labels. No results from either scan feed training.
 
+## Follow-up check on distant blocks from the same scan
+
+We kept the original model weights and inference code from commit 49e194d fixed. On 160 previously unused PHercParis4 blocks, pooled ROC AUC was **0.76121**. This is lower than the development results. The blocks have much sparser annotation, and the selection procedure differs. All scores below use the same 524 labeled voxels, 231 of them positive, except for the final sensitivity column.
+
+| Method | Pooled ROC AUC | Average precision | Mean within-block AUC | Pooled AUC without the largest block |
+|---|---:|---:|---:|---:|
+| Block-normalized intensity | 0.50685 | 0.46138 | 0.67310 | 0.63785 |
+| Released model | 0.76121 | 0.74140 | 0.80965 | 0.78733 |
+
+The test uses the same public scribble source, interior margin, coordinate conversion and conflict rule as training. We excluded all training blocks and required a Chebyshev distance of at least three grid steps from every training block. Each step spans 128 voxels. We kept every remaining block with at least one distinct voxel in each class. The script checks the weight, inference code and ordered data digests. No new labels or human judgments were added. Only aggregate measurements are published.
+
+The model's within-block AUC was higher on 45 blocks, lower on 14 and tied on 101. Of the 160 blocks, 106 have just two labeled voxels. The largest has 95. The mean paired gain was 0.13656. A descriptive 95% bootstrap interval was 0.06013 to 0.21467, resampling 129 groups of touching blocks with replacement 5,000 times and weighting each sampled block equally. This interval does not account for all dependence within a single scroll. Point discrimination on selected mixed blocks does not measure text legibility or transfer to other scrolls.
+
+For this check use a clean checkout that retains the original weights. Run the following commands in order. The first obtains the original training inputs for manifest checks. The second downloads about 320 MiB of additional public blocks and writes a new JSON file. Re-running train.py can change the archive digest even when numerical values are identical. See the [aggregate reference](results/holdout.json) and [evaluation script](holdout.py).
+
+```sh
+python collect.py
+python holdout.py --out holdout-check.json
+```
+
 ## Credits and licensing
 
-* Original source code and documentation are under [MIT](LICENSE). OpenAI Codex assisted with method development, implementation, experiments and writing for this individual entry.
+* Original source code and documentation are under [MIT](LICENSE). OpenAI Codex assisted with method development, implementation, experiments, follow-up evaluation and writing for this individual entry.
 * The fitted parameters in [weights.npz](results/weights.npz) and aggregate measurements are released by LiuZhenxian123 under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), subject to applicable source terms.
 * Credit to the Vesuvius Challenge, Scroll Prize and the custodians and acquisition teams of the referenced scans. Their [data terms](https://scrollprize.org/data_browser/PHercParis4) remain in effect, including the temporary scholarly publication reservation through 25 June 2027 and the conditions for its expiry. The [scribble authors' data release](https://huggingface.co/buckets/scrollprize/datasets/tree/ink_paris4_3d_4.8um_gambiarra) uses MIT. This is a technical competition entry. No scans, source annotations or transcriptions are redistributed.
